@@ -32,7 +32,7 @@ Resumo no final de cada aula para atualizar o progresso.md
 - Criar e conectar repositório do zero
 
 ## Aula 3 - projeto : Quadro de Anúncios
-- Repositório: https://github.com/s-a-m-i-o/quadro-de-anuncios
+- Repositório: https://quadro-de-anuncios.netlify.app/
 - Objetivo: viewer de imagens semanais com navegação anterior/próxima
 - Mobile First desde o início
 - Criado site HTML CSS e JS
@@ -47,7 +47,7 @@ Resumo no final de cada aula para atualizar o progresso.md
 - JS: Adiciondo menu hamburger
 - Criado README.md
 - Finalizar projeto e adicionar README
-- Projeto finalizado e publicado - https://s-a-m-i-o.github.io/quadro-de-anuncios/
+- Projeto finalizado e publicado - https://quadro-de-anuncios.netlify.app/
 
 ## Aula 4 - CSS Avançado: Animações e Transitions
 
