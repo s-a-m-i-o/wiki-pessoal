@@ -1,0 +1,124 @@
+COLO O CODIGO A BAIXO NO BLOO DE NOTAS E SALVE COMO .bat
+
+```bat
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+title YouTube MP3 Downloader v4.1
+color 0A
+
+cd /d "%~dp0"
+
+echo.
+echo ==========================================
+echo       YouTube MP3 Downloader v4.1
+echo ==========================================
+echo.
+echo Verificando arquivos necessarios...
+echo.
+
+REM ==========================================
+REM VERIFICAR YT-DLP
+REM ==========================================
+
+if not exist "yt-dlp.exe" (
+    echo [ERRO] yt-dlp.exe nao foi encontrado!
+    echo.
+    echo Coloque yt-dlp.exe na mesma pasta deste arquivo.
+    echo.
+    pause
+    exit /b 1
+)
+
+echo [OK] yt-dlp.exe encontrado.
+
+REM ==========================================
+REM VERIFICAR FFMPEG
+REM ==========================================
+
+if not exist "ffmpeg.exe" (
+    echo [ERRO] ffmpeg.exe nao foi encontrado!
+    echo.
+    echo Coloque ffmpeg.exe na mesma pasta deste arquivo.
+    echo.
+    pause
+    exit /b 1
+)
+
+echo [OK] ffmpeg.exe encontrado.
+
+REM ==========================================
+REM VERIFICAR FFPROBE
+REM ==========================================
+
+if exist "ffprobe.exe" (
+    echo [OK] ffprobe.exe encontrado.
+) else (
+    echo [AVISO] ffprobe.exe nao foi encontrado.
+)
+
+echo.
+echo ==========================================
+echo Tudo pronto!
+echo ==========================================
+echo.
+echo Cole o link do YouTube abaixo.
+echo.
+echo Para sair, basta fechar esta janela.
+echo.
+
+:INICIO
+
+set "URL="
+
+echo.
+set /p "URL=Link: "
+
+if not defined URL goto INICIO
+
+echo.
+echo ==========================================
+echo Verificando o link...
+echo ==========================================
+echo.
+
+yt-dlp.exe --no-playlist --get-title -- "%URL%"
+
+if errorlevel 1 (
+    echo.
+    echo ==========================================
+    echo ERRO AO ACESSAR O VIDEO
+    echo ==========================================
+    echo.
+    echo Verifique o link e tente novamente.
+    echo.
+    goto INICIO
+)
+
+echo.
+echo ==========================================
+echo Baixando e convertendo para MP3...
+echo ==========================================
+echo.
+
+yt-dlp.exe --no-playlist --extract-audio --audio-format mp3 --audio-quality 0 --ffmpeg-location "%~dp0." -o "%%(title)s.%%(ext)s" -- "%URL%"
+
+if errorlevel 1 (
+    echo.
+    echo ==========================================
+    echo ERRO DURANTE O DOWNLOAD
+    echo ==========================================
+    echo.
+) else (
+    echo.
+    echo ==========================================
+    echo DOWNLOAD CONCLUIDO!
+    echo ==========================================
+    echo.
+)
+
+echo.
+echo Cole outro link ou feche a janela para sair.
+echo.
+
+goto INICIO
+```
